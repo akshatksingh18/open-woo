@@ -26,7 +26,7 @@ void main() {
   });
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
-    LocalDb.dbName = 'synthetic_build90_schema.db';
+    LocalDb.dbName = 'synthetic_schema.db';
     path = p.join(await databaseFactory.getDatabasesPath(), LocalDb.dbName);
     await LocalDb.close();
     await databaseFactory.deleteDatabase(path);

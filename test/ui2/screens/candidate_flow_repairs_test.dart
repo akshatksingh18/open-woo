@@ -150,7 +150,7 @@ void main() {
       'key': 'readiness',
       'value': 77.0,
     });
-    final folder = await Directory.systemTemp.createTemp('build94_restore_');
+    final folder = await Directory.systemTemp.createTemp('restore_');
     final file = p.join(folder.path, 'export.db');
     await db.execute('VACUUM INTO ?', [file]);
     try {

@@ -20,7 +20,7 @@ Future<Map<String, dynamic>> runReadOnlyStrainMeasurement(
   bool synthetic = false,
 }) async {
   // Fixed output path; callers cannot redirect private results elsewhere.
-  final root = Directory('build/research-local').absolute.path;
+  final root = Directory('build/test-work').absolute.path;
   final destination = File(
     '$root/${synthetic ? 'synthetic-strain-comparison' : 'strain-comparison'}.json',
   );

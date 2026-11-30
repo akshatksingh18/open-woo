@@ -1403,7 +1403,7 @@ void main() {
       );
       // 30 g protein at 20% (24) + the other 1,880 kcal at 5% (94).
       expect(find.text('118'), findsWidgets);
-      await _capture(t, 'build73-maintenance');
+      await _capture(t, 'maintenance');
       expect(t.takeException(), isNull);
       await _unmount(t);
     },
@@ -1459,7 +1459,7 @@ void main() {
       );
       await _until(t, () => find.text('Chicken sausage').evaluate().isNotEmpty);
       expect(find.text('Recent'), findsNothing);
-      await _capture(t, 'build73-picker');
+      await _capture(t, 'picker');
       await t.tap(find.text('Meal heading'));
       await _until(
         t,
@@ -1584,7 +1584,7 @@ void main() {
       );
       expect(t.getTopLeft(close).dy, greaterThanOrEqualTo(59));
       expect(t.getBottomLeft(close).dy, lessThan(514));
-      await _capture(t, 'build73-decimal-keyboard');
+      await _capture(t, 'decimal-keyboard');
       await t.tap(close);
       await t.pumpAndSettle();
       expect(find.byType(GramsSheet), findsNothing);

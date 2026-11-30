@@ -75,7 +75,7 @@ void main() {
   setUpAll(() async {
     sqfliteFfiInit();
     databaseFactory = databaseFactoryFfi;
-    LocalDb.dbName = 'build82.db';
+    LocalDb.dbName = 'synthetic_drag_scroll_discard_guard.db';
     await databaseFactory.deleteDatabase(
       path.join(await databaseFactory.getDatabasesPath(), LocalDb.dbName),
     );

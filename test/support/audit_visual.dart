@@ -28,7 +28,7 @@ Future<void> loadAuditFonts() async {
 Future<void> captureAuditScroll(
   WidgetTester t,
   String name, {
-  String prefix = 'build99',
+  String prefix = 'audit',
   Finder? scrollable,
 }) async {
   if (!const bool.fromEnvironment('UI_CAPTURE')) return;

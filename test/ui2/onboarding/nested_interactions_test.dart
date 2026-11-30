@@ -65,7 +65,7 @@ void main() {
     );
     sqfliteFfiInit();
     databaseFactory = databaseFactoryFfi;
-    LocalDb.dbName = 'build95_interactions_synthetic.db';
+    LocalDb.dbName = 'synthetic_nested_interactions.db';
     await databaseFactory.deleteDatabase(
       p.join(await getDatabasesPath(), LocalDb.dbName),
     );

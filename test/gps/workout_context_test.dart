@@ -88,7 +88,7 @@ void main() {
             ))!;
             Directory('test/goldens').createSync(recursive: true);
             File(
-              'test/goldens/build74-live-$name.png',
+              'test/goldens/live-$name.png',
             ).writeAsBytesSync(bytes.buffer.asUint8List());
             shot.dispose();
           });

@@ -73,7 +73,7 @@ void main() {
     await loadAuditFonts();
     sqfliteFfiInit();
     databaseFactory = databaseFactoryFfi;
-    final dir = Directory('build/research-local/build99-durability').absolute;
+    final dir = Directory('build/test-work/durability').absolute;
     await dir.create(recursive: true);
     PathProviderPlatform.instance = RootPathProvider(dir.path);
     LocalDb.dbName = p.join(dir.path, 'synthetic.sqlite');

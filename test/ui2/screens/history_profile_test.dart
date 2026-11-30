@@ -112,7 +112,7 @@ void main() {
               final value = await read();
               measurements[key] = sw.elapsedMicroseconds;
               final status = File(
-                'build/research-local/synthetic-history-progress.json',
+                'build/test-work/synthetic-history-progress.json',
               );
               await status.parent.create(recursive: true);
               await status.writeAsString(
@@ -190,9 +190,7 @@ void main() {
               'timings_microseconds': measurements,
             });
           }
-          final out = File(
-            'build/research-local/synthetic-history-profile.json',
-          );
+          final out = File('build/test-work/synthetic-history-profile.json');
           await out.parent.create(recursive: true);
           await out.writeAsString(
             const JsonEncoder.withIndent('  ').convert({

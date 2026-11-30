@@ -26,9 +26,7 @@ void main() {
   setUpAll(() async {
     sqfliteFfiInit();
     databaseFactory = databaseFactoryFfi;
-    final root = Directory(
-      'build/research-local/build98-boundary-files',
-    ).absolute;
+    final root = Directory('build/test-work/boundary-files').absolute;
     await root.create(recursive: true);
     PathProviderPlatform.instance = RootPathProvider(root.path);
     LocalDb.dbName = p.join(root.path, 'synthetic.sqlite');

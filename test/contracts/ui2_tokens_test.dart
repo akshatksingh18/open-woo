@@ -223,7 +223,7 @@ const _notComponents = {
   'RunMapCard', 'RunStatsGrid', 'BestEffortsCard', 'RunVerdictCard',
   'RunSplitsCard', 'RunCharts', 'PaceZonesCard', 'MaintenanceCard',
   'RunCaloriesCard',
-  // Stateful destinations read dated/session evidence; covered by build74/food-flow tests.
+  // Stateful destinations read dated/session evidence; covered by the food-flow tests.
   'TrainingReviewScreen', 'SessionDestination',
   // The Food diary screens and sheets (each reads the food store
   // and a date), the weekly card (reads the whole app), and the day swipe,

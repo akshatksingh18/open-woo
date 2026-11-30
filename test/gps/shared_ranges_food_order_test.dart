@@ -144,7 +144,7 @@ void main() {
     setUpAll(() async {
       sqfliteFfiInit();
       databaseFactory = databaseFactoryFfi;
-      LocalDb.dbName = 'build75-regressions.db';
+      LocalDb.dbName = 'synthetic_shared_ranges_food_order.db';
       await databaseFactory.deleteDatabase(
         path.join(await databaseFactory.getDatabasesPath(), LocalDb.dbName),
       );
@@ -601,7 +601,7 @@ void main() {
     setUpAll(() async {
       sqfliteFfiInit();
       databaseFactory = databaseFactoryFfi;
-      LocalDb.dbName = 'build79-serving.db';
+      LocalDb.dbName = 'synthetic_shared_ranges_food_order_2.db';
       await databaseFactory.deleteDatabase(
         path.join(await databaseFactory.getDatabasesPath(), LocalDb.dbName),
       );

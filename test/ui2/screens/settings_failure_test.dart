@@ -54,10 +54,10 @@ Future<void> captureFailure(WidgetTester t, String name) async {
   t.view.devicePixelRatio = 3;
   try {
     await t.pumpAndSettle();
-    await captureAuditScroll(t, name, prefix: 'build100');
+    await captureAuditScroll(t, name, prefix: 'audit');
     t.platformDispatcher.textScaleFactorTestValue = 3.1;
     await t.pumpAndSettle();
-    await captureAuditScroll(t, '${name}_large', prefix: 'build100');
+    await captureAuditScroll(t, '${name}_large', prefix: 'audit');
   } finally {
     t.platformDispatcher.clearTextScaleFactorTestValue();
     t.view.reset();

@@ -115,7 +115,7 @@ void main() {
     PathProviderPlatform.instance = RootPathProvider(root.path);
     sqfliteFfiInit();
     databaseFactory = databaseFactoryFfi;
-    LocalDb.dbName = 'audit_build95_deep_synthetic.db';
+    LocalDb.dbName = 'synthetic_closure_flows.db';
     await databaseFactory.deleteDatabase(
       p.join(await databaseFactory.getDatabasesPath(), LocalDb.dbName),
     );

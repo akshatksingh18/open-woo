@@ -82,7 +82,7 @@ void main() {
   setUpAll(() async {
     sqfliteFfiInit();
     databaseFactory = databaseFactoryFfi;
-    final root = Directory('build/research-local/build98-probe-files').absolute;
+    final root = Directory('build/test-work/probe-files').absolute;
     await root.create(recursive: true);
     LocalDb.dbName = p.join(root.path, 'synthetic.sqlite');
     await LocalDb.close();
@@ -91,7 +91,7 @@ void main() {
   });
   setUp(() async {
     tmp = await Directory(
-      'build/research-local/build98-probe-files',
+      'build/test-work/probe-files',
     ).absolute.createTemp('case-');
     PathProviderPlatform.instance = RootPathProvider(tmp.path);
     SharedPreferences.setMockInitialValues({});

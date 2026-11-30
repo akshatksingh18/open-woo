@@ -65,7 +65,7 @@ void main() {
       await t.pumpAndSettle();
       expect(find.text('Could not read heart-rate zones'), findsOneWidget);
       expect(find.text('No measured ceiling yet'), findsNothing);
-      await captureAuditScroll(t, 'zones_read_failure', prefix: 'build100');
+      await captureAuditScroll(t, 'zones_read_failure', prefix: 'audit');
       repo.fail = false;
       await t.tap(find.text('Try again'));
       await t.pumpAndSettle();
@@ -95,11 +95,7 @@ void main() {
         );
         await t.pumpAndSettle();
         expect(t.takeException(), isNull);
-        await captureAuditScroll(
-          t,
-          'zones_measured_$scale',
-          prefix: 'build100',
-        );
+        await captureAuditScroll(t, 'zones_measured_$scale', prefix: 'audit');
         for (var i = 0; i < 12; i++) {
           await t.drag(find.byType(Scrollable).last, const Offset(0, -600));
           await t.pumpAndSettle();

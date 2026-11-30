@@ -26,7 +26,7 @@ void main() {
     sqfliteFfiInit();
     databaseFactory = databaseFactoryFfi;
     final root = await Directory(
-      'build/research-local/build99-dates',
+      'build/test-work/dates',
     ).absolute.create(recursive: true);
     LocalDb.dbName = '${root.path}/synthetic.sqlite';
     await LocalDb.close();

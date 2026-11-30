@@ -40,7 +40,7 @@ void main() {
   setUpAll(() async {
     sqfliteFfiInit();
     databaseFactory = databaseFactoryFfi;
-    LocalDb.dbName = 'audit_build95_nested_targets_synthetic.db';
+    LocalDb.dbName = 'synthetic_nested_target_editing.db';
     await databaseFactory.deleteDatabase(
       p.join(await getDatabasesPath(), LocalDb.dbName),
     );

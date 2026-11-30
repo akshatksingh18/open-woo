@@ -77,7 +77,7 @@ void main() {
   setUpAll(() async {
     sqfliteFfiInit();
     databaseFactory = databaseFactoryFfi;
-    LocalDb.dbName = 'ui2_wiring_build73.db';
+    LocalDb.dbName = 'synthetic_wiring_r2.db';
   });
   setUp(() async {
     SharedPreferences.setMockInitialValues({});

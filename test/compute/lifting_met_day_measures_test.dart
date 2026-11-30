@@ -137,7 +137,7 @@ void main() {
     setUpAll(() async {
       sqfliteFfiInit();
       databaseFactory = databaseFactoryFfi;
-      LocalDb.dbName = 'build85.db';
+      LocalDb.dbName = 'synthetic_lifting_met_day_measures.db';
       await databaseFactory.deleteDatabase(
         path.join(await databaseFactory.getDatabasesPath(), LocalDb.dbName),
       );

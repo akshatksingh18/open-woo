@@ -17,7 +17,7 @@ void main() {
   setUpAll(() async {
     sqfliteFfiInit();
     databaseFactory = databaseFactoryFfi;
-    final root = Directory('build/build97-device-test').absolute;
+    final root = Directory('build/device-freshness-test').absolute;
     await root.create(recursive: true);
     LocalDb.dbName = '${root.path}/synthetic.sqlite';
     await LocalDb.close();

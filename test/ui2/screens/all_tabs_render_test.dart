@@ -437,7 +437,7 @@ void main() {
       path.join(await databaseFactory.getDatabasesPath(), LocalDb.dbName),
     );
     db = await LocalDb.instance;
-    photoRoot = Directory.systemTemp.createTempSync('build87-photos-');
+    photoRoot = Directory.systemTemp.createTempSync('photos-');
     oldPaths = PathProviderPlatform.instance;
     PathProviderPlatform.instance = RootPathProvider(
       photoRoot.path,

@@ -31,7 +31,7 @@ Future<void> shot(WidgetTester t, String name) async {
     final dir = Directory('build/ui_capture');
     await dir.create(recursive: true);
     await File(
-      '${dir.path}/build98_$name.png',
+      '${dir.path}/$name.png',
     ).writeAsBytes(bytes!.buffer.asUint8List());
     image.dispose();
   });

@@ -54,7 +54,7 @@ void main() {
   setUpAll(() async {
     sqfliteFfiInit();
     databaseFactory = databaseFactoryFfi;
-    LocalDb.dbName = 'build74-regressions.db';
+    LocalDb.dbName = 'synthetic_route_review_calories.db';
     await databaseFactory.deleteDatabase(
       path.join(await databaseFactory.getDatabasesPath(), LocalDb.dbName),
     );

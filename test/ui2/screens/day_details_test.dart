@@ -272,7 +272,7 @@ void main() {
   setUpAll(() async {
     sqfliteFfiInit();
     databaseFactory = databaseFactoryFfi;
-    LocalDb.dbName = 'build73_details.db';
+    LocalDb.dbName = 'synthetic_day_details.db';
     await databaseFactory.deleteDatabase(
       path.join(await databaseFactory.getDatabasesPath(), LocalDb.dbName),
     );
@@ -593,7 +593,7 @@ void main() {
       await until(t, () => find.text('Not a nap').evaluate().isNotEmpty);
       expect(find.text('Put it back'), findsNothing);
       expect(state.requests, 2);
-      await capture(t, 'build73-nap-restore');
+      await capture(t, 'nap-restore');
       await close(t, state);
     },
   );
@@ -718,7 +718,7 @@ void main() {
       // Authored profile: 6,500 steps = 154.31 kcal; 5,000 = 118.70.
       await until(t, () => find.text('154').evaluate().isNotEmpty);
       expect(find.text('119'), findsNothing);
-      await capture(t, 'build73-inline-steps');
+      await capture(t, 'inline-steps');
       final previous = find.byWidgetPredicate(
         (w) => w is Pressable && w.semanticLabel == 'Previous day',
       );
@@ -779,7 +779,7 @@ void main() {
         t,
         () => find.text('Walking energy by hour').evaluate().isNotEmpty,
       );
-      await capture(t, 'build73-step-calories');
+      await capture(t, 'step-calories');
       await close(t, state);
     },
   );
@@ -799,7 +799,7 @@ void main() {
     await until(t, () => find.text('Through the night').evaluate().isNotEmpty);
     expect(find.text('Stages'), findsOneWidget);
     expect(t.takeException(), isNull);
-    await capture(t, 'build73-trends-sleep');
+    await capture(t, 'trends-sleep');
     await close(t, state);
   });
   testWidgets('Trends Strain Today renders the existing day curve', (t) async {

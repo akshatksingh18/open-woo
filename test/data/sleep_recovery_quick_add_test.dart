@@ -256,7 +256,7 @@ void main() {
     setUpAll(() async {
       sqfliteFfiInit();
       databaseFactory = databaseFactoryFfi;
-      LocalDb.dbName = 'build81-quickadd.db';
+      LocalDb.dbName = 'synthetic_sleep_recovery_quick_add.db';
       await databaseFactory.deleteDatabase(
         path.join(await databaseFactory.getDatabasesPath(), LocalDb.dbName),
       );

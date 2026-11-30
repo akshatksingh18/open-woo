@@ -20,7 +20,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     sqfliteFfiInit();
     databaseFactory = databaseFactoryFfi;
-    LocalDb.dbName = 'build84.db';
+    LocalDb.dbName = 'synthetic_lifting_digestion_lines.db';
     await databaseFactory.deleteDatabase(
       path.join(await databaseFactory.getDatabasesPath(), LocalDb.dbName),
     );

@@ -54,7 +54,7 @@ void main() {
   setUpAll(() async {
     sqfliteFfiInit();
     databaseFactory = databaseFactoryFfi;
-    LocalDb.dbName = 'build73_regressions.db';
+    LocalDb.dbName = 'synthetic_band_ranked_step_ladder.db';
     await databaseFactory.deleteDatabase(
       path.join(await databaseFactory.getDatabasesPath(), LocalDb.dbName),
     );
@@ -674,7 +674,7 @@ void main() {
         'profile.calculation_history',
         '{"baseline":{"weight_kg":72.5}}',
       );
-      final folder = await Directory.systemTemp.createTemp('build73_restore_');
+      final folder = await Directory.systemTemp.createTemp('restore_');
       final file = path.join(folder.path, 'export.db');
       await db.execute('VACUUM INTO ?', [file]);
       try {

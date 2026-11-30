@@ -34,7 +34,7 @@ void main() {
   setUpAll(() async {
     sqfliteFfiInit();
     databaseFactory = databaseFactoryFfi;
-    LocalDb.dbName = 'audit_build95_extended_synthetic.db';
+    LocalDb.dbName = 'synthetic_lifecycle_regressions.db';
     await databaseFactory.deleteDatabase(
       p.join(await getDatabasesPath(), LocalDb.dbName),
     );

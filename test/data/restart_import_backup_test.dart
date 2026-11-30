@@ -25,7 +25,7 @@ void main() {
   setUpAll(() async {
     sqfliteFfiInit();
     databaseFactory = databaseFactoryFfi;
-    final root = Directory('build/build97-test').absolute;
+    final root = Directory('build/restart-import-test').absolute;
     await root.create(recursive: true);
     LocalDb.dbName = p.join(root.path, 'synthetic.sqlite');
     await LocalDb.close();
@@ -33,7 +33,9 @@ void main() {
     db = await LocalDb.instance;
   });
   setUp(() async {
-    tmp = await Directory('build/build97-test').absolute.createTemp('case-');
+    tmp = await Directory(
+      'build/restart-import-test',
+    ).absolute.createTemp('case-');
     PathProviderPlatform.instance = RootPathProvider(tmp.path);
     SharedPreferences.setMockInitialValues({});
     await Prefs.ensureLoaded();
@@ -154,6 +156,29 @@ void main() {
     expect(results.whereType<BodyPhoto>(), hasLength(1));
     final file = await BodyLogDb.photoFile((await BodyLogDb.photos()).single);
     expect(await file.readAsBytes(), anyOf(equals([1, 2]), equals([3, 4])));
+  });
+
+  test('a refused photo row leaves no orphan image', () async {
+    await db.execute(
+      'CREATE TRIGGER refuse_photo BEFORE INSERT ON body_photo '
+      "BEGIN SELECT RAISE(ABORT, 'synthetic refusal'); END",
+    );
+    try {
+      await expectLater(
+        BodyLogDb.addPhoto(
+          [1, 2],
+          date: '2026-09-02',
+          pose: 'front',
+          id: 'refused',
+        ),
+        throwsA(isA<DatabaseException>()),
+      );
+    } finally {
+      await db.execute('DROP TRIGGER refuse_photo');
+    }
+    expect(await BodyLogDb.photos(), isEmpty);
+    final folder = await BodyLogDb.photoDir();
+    expect(folder.listSync(), isEmpty);
   });
 
   test(

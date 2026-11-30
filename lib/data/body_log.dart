@@ -366,7 +366,6 @@ abstract final class BodyLogDb {
     bool? historyOnly,
     DateTime? at,
     bool correctFirst = false,
-    DatabaseExecutor? database,
     bool notify = true,
   }) async {
     _checkDay(date);
@@ -377,7 +376,7 @@ abstract final class BodyLogDb {
         (date == todayLabel()
             ? now
             : DayClock.onDate(date, now.hour, now.minute));
-    final db = database ?? await LocalDb.instance;
+    final db = await LocalDb.instance;
     Future<void> write(DatabaseExecutor tx) async {
       final row = {
         'date': date,
@@ -430,11 +429,7 @@ abstract final class BodyLogDb {
       await _refreshDay(tx, date);
     }
 
-    if (db is Database) {
-      await db.transaction(write);
-    } else {
-      await write(db);
-    }
+    await db.transaction(write);
     if (notify) NutritionDb.changed();
   }
 
@@ -571,13 +566,9 @@ abstract final class BodyLogDb {
     return clean;
   }
 
-  static Future<void> putMeasure(
-    BodyMeasure m, {
-    DatabaseExecutor? database,
-    bool notify = true,
-  }) async {
+  static Future<void> putMeasure(BodyMeasure m, {bool notify = true}) async {
     final clean = checkedMeasurements(m);
-    final db = database ?? await LocalDb.instance;
+    final db = await LocalDb.instance;
     await db.insert('body_measure', {
       'id': m.id,
       'date': m.date,
@@ -679,7 +670,6 @@ abstract final class BodyLogDb {
     required String pose,
     String source = 'app',
     String? id,
-    DatabaseExecutor? database,
     bool notify = true,
   }) async {
     _checkDay(date);
@@ -691,7 +681,7 @@ abstract final class BodyLogDb {
       source: source,
     );
     final f = await photoFile(ph);
-    final db = database ?? await LocalDb.instance;
+    final db = await LocalDb.instance;
     if ((await db.query(
       'body_photo',
       columns: ['id'],

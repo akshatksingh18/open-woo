@@ -14,13 +14,6 @@
 import 'day_zone_rules.dart';
 export 'day_zone_rules.dart';
 
-bool isDayLabel(String value) {
-  final d = DateTime.tryParse(value);
-  return RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(value) &&
-      d != null &&
-      dayLabelOf(d) == value;
-}
-
 String dayLabelAt(DateTime instant) =>
     dayLabelAtSec(instant.millisecondsSinceEpoch ~/ 1000);
 

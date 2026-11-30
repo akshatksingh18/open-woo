@@ -500,10 +500,9 @@ abstract final class PushupDb {
   static Future<void> save(
     PushupSession s, {
     String origin = 'app',
-    DatabaseExecutor? database,
     bool notify = true,
   }) async {
-    final db = database ?? await LocalDb.instance;
+    final db = await LocalDb.instance;
     await db.insert('pushup_session', {
       'id': s.id,
       'day': s.day,

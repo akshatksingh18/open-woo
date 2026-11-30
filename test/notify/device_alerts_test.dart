@@ -393,8 +393,9 @@ void main() {
       // plugin used to skip the writes below it, so the session re-announced
       // after a restart.
       final failing = _ThrowingSink();
+      final ts = tsAged(3);
       final a = DeviceAlerts(sink: failing, store: store);
-      a.onDeviceState(charging: true, chargingTs: tsAged(3));
+      a.onDeviceState(charging: true, chargingTs: ts);
       await a.settled;
       expect(failing.attempts, 1);
       expect(store.values[DeviceAlerts.debugLastChargeWallKey], isNotNull);
@@ -402,7 +403,7 @@ void main() {
 
       // A restart therefore knows the session was already announced.
       final restarted = DeviceAlerts(sink: sink, store: store);
-      restarted.onDeviceState(charging: true, chargingTs: tsAged(3));
+      restarted.onDeviceState(charging: true, chargingTs: ts);
       await restarted.settled;
       expect(sink.countOf(NotificationService.idCharging), 0);
     });

@@ -1,0 +1,8 @@
+{
+  "algorithmVersion": 104,
+  "review": "Algorithm 104: when the physiological reject drops every heart-rate reading, hr_stats max/min abstain (null) in the engine and the per-day pipeline instead of reporting the extreme of rejected values. Old rows and versions stay immutable and recompute under 104. Package sources/digests, formulas, observation/admission/staging/confidence gates, protocol 1.0.1 and schema 50 are unchanged. Earlier algorithm101-103 protections remain. The later analyzer tidy-up digests are style-only (block braces, unnamed library directives, plain interpolation, renamed locals, doc-comment backticks); outputs and kAlgoVersion are unchanged.",
+  "packages": {
+    "band_protocol": "4c6776ef1cf9ee17cebc9da35c50b3a8f2c74147f76aeaea581cb74ba9331559",
+    "band_analytics": "4e729407343d2b78703fc9920640d2603f288f92dffc3556797888592fcf9f33"
+  }
+}

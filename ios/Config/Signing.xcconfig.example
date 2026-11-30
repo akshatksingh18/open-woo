@@ -1,0 +1,4 @@
+// Copy to Signing.xcconfig and set your own values to sign from Xcode with your own Apple account.
+// Signing.xcconfig is gitignored and should not be committed.
+APP_BUNDLE_IDENTIFIER = com.yourname.openwoo
+APPLE_DEVELOPMENT_TEAM = YOURTEAMID

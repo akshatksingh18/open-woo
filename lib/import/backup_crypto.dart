@@ -131,11 +131,11 @@ class BackupHeader {
 
   static BackupHeader parse(Uint8List bytes) {
     if (bytes.length < byteLength) {
-      throw const BackupFormatException('not a $kAppName backup');
+      throw const BackupFormatException('not an $kAppName backup');
     }
     for (var i = 0; i < 4; i++) {
       if (bytes[i] != kBackupMagic[i]) {
-        throw const BackupFormatException('not a $kAppName backup');
+        throw const BackupFormatException('not an $kAppName backup');
       }
     }
     final version = bytes[4];

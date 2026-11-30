@@ -34,7 +34,7 @@ final class Peripheral extends os.FlutterBluePlusPlatform {
               os.BmScanAdvertisement(
                 remoteId: id,
                 platformName: mode == 'name-scan'
-                    ? 'band synthetic'
+                    ? 'WHOOP synthetic'
                     : 'Synthetic peripheral',
                 advName: null,
                 connectable: true,

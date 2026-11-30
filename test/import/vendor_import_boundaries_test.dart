@@ -39,7 +39,7 @@ void main() {
       expect(saved['max_hr'], 150);
       expect(saved['strain'], 3.5);
       final next = start + 86400;
-      final missing = (await SessionStore.byId('openwoo_$next'))!;
+      final missing = (await SessionStore.byId('vendor_$next'))!;
       expect(missing['type'], 'other');
       expect(missing['end_ts'], isNull);
       expect(missing['max_hr'], isNull);

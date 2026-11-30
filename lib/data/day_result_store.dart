@@ -44,7 +44,7 @@ abstract final class DayResultStore {
     final db = await LocalDb.instance;
     final now = DateTime.now().millisecondsSinceEpoch;
     // THE write seam for the compact curve format. All four callers
-    // (DerivationEngine x2, cloud_import, openwoo_import) funnel through here, so
+    // (DerivationEngine x2, cloud_import, vendor_import) funnel through here, so
     // no producer needs to know the wire format exists — earlier code keeps
     // merging and patching plain [{t,v}] lists in memory. Lossless or no-op:
     // SeriesCodec leaves anything it cannot encode exactly as it found it.

@@ -1,9 +1,34 @@
-# Open-Woo
+<p align="center">
+  <img src="docs/images/banner.png" alt="Open-Woo: recovery, sleep and strain, computed on your iPhone. No account, no subscription, no server. Three app screens: Sleep, Today and Trends.">
+</p>
 
-An independent iPhone app that works with the WHOOP 4.0 band, without a subscription, an account or
-a server. It reads the band over Bluetooth, stores everything in SQLite on the phone and computes recovery,
-sleep, strain, HRV and training numbers there. Food, lifting, runs, weight and progress photos live
-in the same app.
+<h1 align="center">Open-Woo</h1>
+
+<p align="center">
+  An independent iPhone app that works with the WHOOP 4.0 band.
+</p>
+
+<p align="center">
+  <a href="https://github.com/akshatksingh18/open-woo/actions/workflows/test.yml"><img src="https://github.com/akshatksingh18/open-woo/actions/workflows/test.yml/badge.svg?branch=main" alt="Test status"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-204a3c" alt="MIT licence"></a>
+  <img src="https://img.shields.io/badge/iOS-15%2B-204a3c" alt="iOS 15 or later">
+  <img src="https://img.shields.io/badge/Flutter-3.41.6-204a3c" alt="Flutter 3.41.6">
+  <img src="https://img.shields.io/badge/status-unmaintained-8a5a2b" alt="Status: unmaintained">
+</p>
+
+<p align="center">
+  <a href="#what-it-does">What it does</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#supported-bands">Supported bands</a> ·
+  <a href="#build-it">Build it</a> ·
+  <a href="#find-your-way-around">Docs</a> ·
+  <a href="#privacy">Privacy</a> ·
+  <a href="#credits-and-licence">Credits</a>
+</p>
+
+Open-Woo needs no subscription, account or server. It reads the band over Bluetooth, stores
+everything in SQLite on the phone and computes recovery, sleep, strain, HRV and training numbers
+there. Food, lifting, runs, weight and progress photos live in the same app.
 
 > **Status: finished and unmaintained.** The author moved to a different app and no longer develops
 > this one. The code builds, its tests pass and it is MIT licensed, so it is a starting point for
@@ -13,31 +38,100 @@ Open-Woo is not made by, affiliated with or endorsed by WHOOP, Inc. WHOOP is a t
 owner and is used here only to say which hardware the app works with. The app contains no WHOOP
 software, artwork or scoring models: every score is its own estimate. It is not a medical device.
 
-| Today | Recovery | Trends |
-|---|---|---|
-| ![Today tab](docs/images/today.png) | ![Recovery screen](docs/images/recovery.png) | ![Trends tab](docs/images/trends.png) |
-
-| Food | Train | Progress |
-|---|---|---|
-| ![Food tab](docs/images/food.png) | ![Train tab](docs/images/train.png) | ![Progress tab](docs/images/progress.png) |
-
-All screenshots are rendered by the test suite from synthetic data.
-
 ## What it does
 
-- **Today:** recovery with what moved it, sleep, strain, live and recorded heart rate, steps,
-  calories eaten and a maintenance estimate.
-- **Trends:** one row per metric over a day, 7 days, 30 days or 3 months, with missing days shown as
-  gaps.
+### Know how you recovered
+
+<table>
+  <tr>
+    <th width="33%">Today</th>
+    <th width="33%">Recovery</th>
+    <th width="33%">Sleep</th>
+  </tr>
+  <tr>
+    <td><img src="docs/images/today.png" alt="Today tab: recovery 74, sleep, strain, food, protein and steps"></td>
+    <td><img src="docs/images/recovery.png" alt="Recovery screen: a score of 31 and how HRV, resting heart rate, sleep and breathing moved it"></td>
+    <td><img src="docs/images/sleep.png" alt="Sleep screen: 7 hours 23 minutes with a chart of the sleep stages through the night"></td>
+  </tr>
+</table>
+
+- **Today:** recovery, sleep, strain, live and recorded heart rate, steps, calories eaten and a
+  maintenance estimate.
+- **Recovery:** the score, and what moved it compared with your own usual range.
 - **Sleep:** estimated stages, overnight heart rate and HRV, naps, and corrections that keep the
   original result.
+
+### See where you are heading
+
+<table>
+  <tr>
+    <th width="33%">Trends</th>
+    <th width="33%">Heart-rate zones</th>
+    <th width="33%">Strength</th>
+  </tr>
+  <tr>
+    <td><img src="docs/images/trends.png" alt="Trends tab: 30 days of recovery, sleep, HRV, resting heart rate and breathing rate"></td>
+    <td><img src="docs/images/zones.png" alt="Heart-rate zones screen: five zones and the minutes spent in each over 28 days"></td>
+    <td><img src="docs/images/strength.png" alt="Strength screen: the best set for each exercise and recent milestones"></td>
+  </tr>
+</table>
+
+- **Trends:** one row per metric over a day, 7 days, 30 days or 3 months, with missing days shown as
+  gaps.
+- **Heart-rate zones:** built from your own measured resting and highest heart rate.
+- **Strength:** each exercise compared only with earlier sets on the same setup.
+
+### Eat, train and track progress
+
+<table>
+  <tr>
+    <th width="33%">Food</th>
+    <th width="33%">Train</th>
+    <th width="33%">Progress</th>
+  </tr>
+  <tr>
+    <td><img src="docs/images/food.png" alt="Food tab: calories left, macros and meals for the day"></td>
+    <td><img src="docs/images/train.png" alt="Train tab: buttons to start a run, walk, lift or other workout, and recent sessions"></td>
+    <td><img src="docs/images/progress.png" alt="Progress tab: the recomposition check and body entries"></td>
+  </tr>
+</table>
+
 - **Food:** a meal diary, your own foods and saved meals, barcode lookup, calorie and macro goals.
 - **Train:** GPS runs and walks with splits, charts, voice cues and personal bests; a lifting log
   with a rest timer; pushups; a streak with rest days.
 - **Progress:** weight, measurements, photos, strength history and a weekly goal check.
-- **Your data:** spreadsheets, an encrypted backup with a passphrase, restore, and import.
 
-Steps come from the iPhone, not the band, and Apple Health is not used.
+### Keep your data
+
+Export spreadsheets, make an encrypted backup with a passphrase, restore it, or
+import a backup, a journal CSV, a raw sensor export or a vendor CSV. A day the band already measured
+is never overwritten.
+
+Steps come from the iPhone, not the band, and Apple Health is not used. All screenshots are rendered
+by the test suite from synthetic data.
+
+## How it works
+
+```mermaid
+flowchart LR
+    band(["Band"]) -- "Bluetooth" --> ble["Read and decode"]
+    ble --> db[("SQLite<br/>on the phone")]
+    ble -- "live heart rate" --> ui
+    phone(["iPhone steps,<br/>GPS"]) --> db
+    you(["Your food, lifts,<br/>weight"]) --> db
+    db --> calc["Calculate scores"]
+    calc --> results[("Daily results")]
+    results --> ui["Screens"]
+```
+
+1. **Read:** the app drains the band's stored history and decodes it. The band may clear a chunk only
+   after the phone has saved it.
+2. **Store:** readings, steps, routes, food and workouts all go into one database on the phone.
+3. **Calculate:** each day becomes a set of results. The methods are plain Dart, documented and
+   testable without a band.
+4. **Show:** screens only read saved results. A missing value is shown as missing, never as zero.
+
+[docs/architecture.md](docs/architecture.md) maps each step to its source folder.
 
 ## Supported bands
 
@@ -55,6 +149,14 @@ this app connects, because only one app can hold the band.
 ## Build it
 
 You need an iPhone on iOS 15 or later and a free Apple account. A Mac is optional.
+
+```mermaid
+flowchart LR
+    fork["1. Fork<br/>this repository"] --> run["2. Run the build<br/>on GitHub Actions"]
+    run --> ipa["Download the<br/>unsigned IPA"]
+    ipa --> sign["3. Sign it with<br/>your Apple ID"]
+    sign --> install["Install it on<br/>your iPhone"]
+```
 
 1. **Fork this repository** and keep the fork public (the macOS build job skips private repositories
    to avoid charges). Enable Actions on the fork.

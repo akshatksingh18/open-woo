@@ -70,6 +70,63 @@ const _profile = <String, dynamic>{
 
 int _ts(DateTime d) => d.millisecondsSinceEpoch ~/ 1000;
 
+/// A night with stages and enough earlier nights to compare against.
+SleepData _stagedNight() {
+  final now = DateTime.now();
+  final onset = _ts(DateTime(now.year, now.month, now.day - 1, 23, 2));
+  const runs = [
+    ('awake', 8),
+    ('light', 38),
+    ('deep', 34),
+    ('light', 24),
+    ('rem', 14),
+    ('light', 42),
+    ('deep', 28),
+    ('light', 26),
+    ('rem', 22),
+    ('awake', 9),
+    ('light', 48),
+    ('deep', 23),
+    ('light', 29),
+    ('rem', 27),
+    ('awake', 12),
+    ('light', 56),
+    ('rem', 32),
+    ('awake', 14),
+  ];
+  final points = <Map<String, Object>>[];
+  var t = onset;
+  for (final (stage, minutes) in runs) {
+    points.add({'t': t, 'stage': stage});
+    t += minutes * 60;
+  }
+  points.add({'t': t, 'stage': runs.last.$1});
+  return SleepData(
+    day: todayLabel(),
+    night: {
+      'duration_min': 443,
+      'in_bed_min': 486,
+      'awake_min': 43,
+      'efficiency': 443 / 486,
+      'light_min': 263,
+      'deep_min': 85,
+      'rem_min': 95,
+      'onset_ts': onset,
+      'wake_ts': t,
+      'hypnogram': points,
+    },
+    tstHistory: [for (var i = 0; i < 28; i++) 405.0 + i * 37 % 60],
+    deepHistory: [for (var i = 0; i < 28; i++) 68.0 + i * 13 % 30],
+    effHistory: [for (var i = 0; i < 28; i++) 86.0 + i * 5 % 9],
+    onsetHistory: [
+      for (var i = 28; i > 0; i--)
+        onset - i * Duration.secondsPerDay + i * 11 % 40 * 60,
+    ],
+    awakenings: 4,
+    longestSleepMin: 143,
+  );
+}
+
 class _Repo extends TestLocalRepository {
   _Repo({this.failCharts = false});
   final bool failCharts;
@@ -602,7 +659,7 @@ void main() {
         );
         await _settle(t);
         expect(t.takeException(), isNull);
-        await _capture(t, 'b87_${name}_${scale}x');
+        await _capture(t, 'page_${name}_${scale}x');
         final scrolling = find
             .byWidgetPredicate(
               (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
@@ -613,7 +670,7 @@ void main() {
           await t.drag(scrolling, const Offset(0, -500));
           await _settle(t);
           expect(t.takeException(), isNull);
-          await _capture(t, 'b87_${name}_${scale}x_scroll_$i');
+          await _capture(t, 'page_${name}_${scale}x_scroll_$i');
         }
         expect(position.extentAfter, lessThanOrEqualTo(.5));
         if (name == 'photos') {
@@ -956,7 +1013,7 @@ void main() {
         scrollable: find.byType(Scrollable).first,
       );
       expect(t.takeException(), isNull);
-      await _capture(t, 'b87_meal_groups_${scale}x');
+      await _capture(t, 'page_meal_groups_${scale}x');
       await t.pumpWidget(const SizedBox.shrink());
       await t.pumpAndSettle();
       await t.runAsync(
@@ -1172,7 +1229,7 @@ void main() {
     expect(find.text('No matching sessions'), findsNothing);
     expect(find.text('All activities'), findsOneWidget);
     expect(find.text('All dates'), findsOneWidget);
-    await _capture(t, 'b87_workout_filters');
+    await _capture(t, 'page_workout_filters');
     await t.pumpWidget(const SizedBox.shrink());
   });
 
@@ -1294,7 +1351,7 @@ void main() {
       expect(find.text('Recorded minute averages'), findsOneWidget);
       expect(find.text('Day'), findsOneWidget);
       expect(t.takeException(), isNull);
-      await _capture(t, 'b87_hr_${window.replaceAll(' ', '_')}');
+      await _capture(t, 'page_hr_${window.replaceAll(' ', '_')}');
       await t.pumpWidget(const SizedBox.shrink());
     });
   }
@@ -1544,6 +1601,11 @@ void main() {
             ),
           ),
           (
+            'sleep_night',
+            ShellDomain.home,
+            () => SleepDetail(data: _stagedNight()),
+          ),
+          (
             'recovery',
             ShellDomain.home,
             () => ReadinessDetail(
@@ -1696,10 +1758,7 @@ void main() {
         await t.pumpWidget(_app(app, build(), scale, domain));
         await _settle(t);
         expect(t.takeException(), isNull);
-        await _capture(
-          t,
-          name == 'food' ? 'b90_food_$tag' : 'b87_${name}_$tag',
-        );
+        await _capture(t, 'page_${name}_$tag');
         var checkedStats = false;
         void checkStats() {
           if (scale <= 1.3 ||
@@ -1740,12 +1799,7 @@ void main() {
           await _settle(t);
           expect(t.takeException(), isNull);
           checkStats();
-          await _capture(
-            t,
-            name == 'food'
-                ? 'b90_food_${tag}_scroll_$i'
-                : 'b87_${name}_${tag}_scroll_$i',
-          );
+          await _capture(t, 'page_${name}_${tag}_scroll_$i');
         }
         expect(
           position.extentAfter,
@@ -1760,10 +1814,7 @@ void main() {
             reason: 'Review reached the comparison stats.',
           );
         }
-        await _capture(
-          t,
-          name == 'food' ? 'b90_food_${tag}_lower' : 'b87_${name}_${tag}_lower',
-        );
+        await _capture(t, 'page_${name}_${tag}_lower');
         await t.pumpWidget(const SizedBox.shrink());
         await _settle(t);
       });
@@ -1791,7 +1842,7 @@ void main() {
           );
           await _settle(t);
           expect(t.takeException(), isNull);
-          await _capture(t, 'b91_food_${hour}h');
+          await _capture(t, 'page_food_${hour}h');
           expect(
             t.getTopLeft(find.text('Breakfast').first).dy,
             lessThan(844 - 90),

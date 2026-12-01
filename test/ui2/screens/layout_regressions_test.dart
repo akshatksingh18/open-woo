@@ -144,7 +144,7 @@ void main() {
       );
       await settle(t);
       expect(t.takeException(), isNull);
-      await capture(t, 'b95_repaired_notifications_${scale}x');
+      await capture(t, 'layout_notifications_${scale}x');
       if (scale == 1.0) {
         expect(find.text('Mark all read'), findsOneWidget);
         await t.tap(find.text('Mark all read'));
@@ -161,7 +161,7 @@ void main() {
         await t.drag(scroll, const Offset(0, -500));
         await settle(t);
         expect(t.takeException(), isNull);
-        await capture(t, 'b95_repaired_notifications_${scale}x_scroll_$i');
+        await capture(t, 'layout_notifications_${scale}x_scroll_$i');
       }
       expect(pos.extentAfter, lessThanOrEqualTo(.5));
       await t.pumpWidget(const SizedBox.shrink());
@@ -219,7 +219,7 @@ void main() {
       await settle(t);
       expect(t.takeException(), isNull);
       expect(find.text('First reading'), findsNothing);
-      await capture(t, 'b97_single_tape_readout');
+      await capture(t, 'layout_single_tape_readout');
       await t.pumpWidget(const SizedBox.shrink());
     },
   );
@@ -241,7 +241,7 @@ void main() {
       expect(find.textContaining('Nothing yet.'), findsOneWidget);
       expect(find.text('Mark all read'), findsNothing);
       expect(t.takeException(), isNull);
-      await capture(t, 'b95_repaired_notifications_empty_${scale}x');
+      await capture(t, 'layout_notifications_empty_${scale}x');
       await t.pumpWidget(const SizedBox.shrink());
       await settle(t);
     });
@@ -316,7 +316,7 @@ void main() {
       expect(find.text('FIRST READING'), findsNothing);
       await t.ensureVisible(value);
       await settle(t);
-      await capture(t, 'b95_repaired_body_numeric_${width.toInt()}w_${scale}x');
+      await capture(t, 'layout_body_numeric_${width.toInt()}w_${scale}x');
       final paragraph = t.renderObject<RenderParagraph>(value);
       final boxes = paragraph.getBoxesForSelection(
         const TextSelection(baseOffset: 0, extentOffset: 5),
@@ -339,15 +339,12 @@ void main() {
       final position = t.state<ScrollableState>(scroll).position;
       position.jumpTo(0);
       await settle(t);
-      await capture(t, 'b95_repaired_body_${width.toInt()}w_${scale}x_top');
+      await capture(t, 'layout_body_${width.toInt()}w_${scale}x_top');
       for (var i = 0; i < 40 && position.extentAfter > .5; i++) {
         await t.drag(scroll, const Offset(0, -500));
         await settle(t);
         expect(t.takeException(), isNull);
-        await capture(
-          t,
-          'b95_repaired_body_${width.toInt()}w_${scale}x_scroll_$i',
-        );
+        await capture(t, 'layout_body_${width.toInt()}w_${scale}x_scroll_$i');
       }
       expect(position.extentAfter, lessThanOrEqualTo(.5));
       await t.pumpWidget(const SizedBox.shrink());

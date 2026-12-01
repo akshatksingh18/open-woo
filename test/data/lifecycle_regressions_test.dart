@@ -41,7 +41,7 @@ void main() {
     db = await LocalDb.instance;
   });
   setUp(() async {
-    tmp = await Directory.systemTemp.createTemp('b95_extended_synthetic_');
+    tmp = await Directory.systemTemp.createTemp('lifecycle_synthetic_');
     PathProviderPlatform.instance = RootPathProvider(tmp.path);
     SharedPreferences.setMockInitialValues({});
     await Prefs.ensureLoaded();

@@ -308,7 +308,7 @@ void main() {
         await t.pumpWidget(_app(app, build(), scale));
         await _settle(t);
         expect(t.takeException(), isNull);
-        await _capture(t, 'b86_${name}_$tag');
+        await _capture(t, 'tall_${name}_$tag');
         await t.pumpWidget(const SizedBox.shrink());
         await _settle(t);
       });

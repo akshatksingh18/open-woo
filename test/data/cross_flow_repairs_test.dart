@@ -191,7 +191,7 @@ void main() {
     addTearDown(state.dispose);
     await t.runAsync(
       () => db.execute(
-        "CREATE TRIGGER b93_reject BEFORE INSERT ON food_entry "
+        "CREATE TRIGGER reject_entry BEFORE INSERT ON food_entry "
         "BEGIN SELECT RAISE(ABORT,'synthetic'); END",
       ),
     );
@@ -218,7 +218,7 @@ void main() {
       expect((await t.runAsync(() => db.query('food_def')))!, isEmpty);
       expect((await t.runAsync(() => db.query('food_entry')))!, isEmpty);
     } finally {
-      await t.runAsync(() => db.execute('DROP TRIGGER b93_reject'));
+      await t.runAsync(() => db.execute('DROP TRIGGER reject_entry'));
     }
   });
 

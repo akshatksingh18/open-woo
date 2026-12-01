@@ -119,7 +119,7 @@ rendered by the test suite from synthetic data.
 2. **Store:** readings, steps, routes, food and workouts all go into one database on the phone.
 3. **Calculate:** each day becomes a set of results. The methods are plain Dart, documented and
    testable without a band.
-4. **Show:** screens only read saved results. A missing value is shown as missing, never as zero.
+4. **Show:** screens show saved results and the live heart rate. A missing value is shown as missing, never as zero.
 
 [docs/architecture.md](docs/architecture.md) maps each step to its source folder.
 

@@ -107,22 +107,12 @@ Export spreadsheets, make an encrypted backup with a passphrase, restore it, or
 import a backup, a journal CSV, a raw sensor export or a vendor CSV. A day the band already measured
 is never overwritten.
 
-Steps come from the iPhone, not the band, and Apple Health is not used. All screenshots are rendered
-by the test suite from synthetic data.
+Steps come from the iPhone, not the band, and Apple Health is not used. All screens shown here are
+rendered by the test suite from synthetic data.
 
 ## How it works
 
-```mermaid
-flowchart LR
-    band(["Band"]) -- "Bluetooth" --> ble["Read and decode"]
-    ble --> db[("SQLite<br/>on the phone")]
-    ble -- "live heart rate" --> ui
-    phone(["iPhone steps,<br/>GPS"]) --> db
-    you(["Your food, lifts,<br/>weight"]) --> db
-    db --> calc["Calculate scores"]
-    calc --> results[("Daily results")]
-    results --> ui["Screens"]
-```
+![Data flow: the band sends data over Bluetooth, the app reads and decodes it, stores it in SQLite on the phone with iPhone steps, GPS and your own entries, calculates scores, and shows saved results. Live heart rate goes straight to the screen.](docs/images/how-it-works.png)
 
 1. **Read:** the app drains the band's stored history and decodes it. The band may clear a chunk only
    after the phone has saved it.
@@ -150,19 +140,14 @@ this app connects, because only one app can hold the band.
 
 You need an iPhone on iOS 15 or later and a free Apple account. A Mac is optional.
 
-```mermaid
-flowchart LR
-    fork["1. Fork<br/>this repository"] --> run["2. Run the build<br/>on GitHub Actions"]
-    run --> ipa["Download the<br/>unsigned IPA"]
-    ipa --> sign["3. Sign it with<br/>your Apple ID"]
-    sign --> install["Install it on<br/>your iPhone"]
-```
+![Four steps: fork this repository, build on GitHub Actions, sign with your own Apple ID, install on your iPhone.](docs/images/build-steps.png)
 
 1. **Fork this repository** and keep the fork public (the macOS build job skips private repositories
    to avoid charges). Enable Actions on the fork.
 2. **Build an unsigned IPA:** Actions → *personal iPhone sideload* → *Run workflow*. It takes about
    ten minutes and uploads an artifact named `open-woo-personal-iphone`.
-3. **Sign and install it** with your own Apple ID.
+3. **Sign it** with your own Apple ID.
+4. **Install it** on your iPhone.
 
 The details, including building in Xcode and changing the bundle ID and team, are in
 [Build the app](guides/IOS_INSTALLATION.md) and

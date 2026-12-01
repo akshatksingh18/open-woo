@@ -67,6 +67,17 @@ void main() {
       settle: false,
     );
     await io(t);
+    // Only the current month starts open, and on the 1st and 2nd the seeded
+    // session belongs to the month before.
+    if (start.month != DateTime.now().month) {
+      final month = find.byWidgetPredicate(
+        (w) =>
+            w is Pressable && w.semanticLabel?.startsWith('1 session') == true,
+      );
+      await reveal(t, month);
+      await t.tap(month);
+      await io(t);
+    }
   }
 
   Finder expandedRow() => find.byWidgetPredicate(

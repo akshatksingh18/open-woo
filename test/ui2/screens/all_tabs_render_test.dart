@@ -521,7 +521,7 @@ void main() {
           ],
         ),
       ),
-      sessionId: 'b87-live-lift',
+      sessionId: 'test-live-lift',
       startedAt: DateTime.now(),
     );
     for (final family in ['Manrope', '.SF Pro Text']) {
@@ -617,7 +617,7 @@ void main() {
         final lifting = activityByName('Weight training')!;
         if (name.startsWith('live')) {
           LiveDraft.begin(name == 'live_lift' ? lifting : walking);
-          WorkoutClock.current = WorkoutClock('b87-live-lift', DateTime.now());
+          WorkoutClock.current = WorkoutClock('test-live-lift', DateTime.now());
         }
         final child = switch (name) {
           'photos' => PhotoCompareScreen(photos: photos),
@@ -1243,7 +1243,7 @@ void main() {
         final app = AppState.forTesting();
         addTearDown(app.dispose);
         final def = myFoodDef(
-          key: 'b87-portion',
+          key: 'test-portion',
           label: 'Test protein',
           refGrams: 31,
           unit: 'scoop',
@@ -1251,12 +1251,12 @@ void main() {
           protein: 22,
         );
         final entry = FoodEntry(
-          id: 'b87-direct-$unit',
+          id: 'test-direct-$unit',
           date: '2026-09-15',
           atTs: _ts(DateTime(2026, 9, 15, 8)),
           meal: 'breakfast',
           label: 'Test protein',
-          foodKey: 'b87-portion',
+          foodKey: 'test-portion',
           quantity: 2,
           unit: unit,
           kcal: 240,

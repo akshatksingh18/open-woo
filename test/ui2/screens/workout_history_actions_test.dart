@@ -73,9 +73,13 @@ void main() {
       ('walk', 'walking', 1),
       ('old', 'yoga', 45),
     ]) {
+      // Never before today's midnight for the newest one: the screen opens on
+      // the current month.
+      final now = DateTime.now();
+      final midnight = DateTime(now.year, now.month, now.day - age);
+      final earlier = now.subtract(Duration(days: age, hours: 3));
       final at =
-          DateTime.now()
-              .subtract(Duration(days: age, hours: 3))
+          (earlier.isBefore(midnight) ? midnight : earlier)
               .millisecondsSinceEpoch ~/
           1000;
       await SessionStore.put({

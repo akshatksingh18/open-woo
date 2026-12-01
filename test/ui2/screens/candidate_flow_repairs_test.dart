@@ -57,7 +57,7 @@ BigButton _button(WidgetTester t, String label) =>
     t.widget<BigButton>(find.widgetWithText(BigButton, label));
 
 const _sausage = <String, Object?>{
-  'key': 'my:b94-probe',
+  'key': 'my:test-probe',
   'label': 'Synthetic sausage',
   'unit': 'g',
   'kcal_100': 200,
@@ -95,7 +95,7 @@ void main() {
 
   test('N01: a session rewrite keeps the privacy flag and effort', () async {
     final row = {
-      'id': 'b94-s1',
+      'id': 'test-s1',
       'start_ts': 1790000000,
       'end_ts': 1790003600,
       'type': 'run',
@@ -103,11 +103,11 @@ void main() {
       'created_at': 1790000000,
     };
     await SessionStore.put(row);
-    await SessionStore.setPrivate('b94-s1', true);
-    await db.update('sessions', {'rpe': 7}, where: "id = 'b94-s1'");
+    await SessionStore.setPrivate('test-s1', true);
+    await db.update('sessions', {'rpe': 7}, where: "id = 'test-s1'");
     // A retime writes the row again without either field.
     await SessionStore.put({...row, 'end_ts': 1790004000});
-    final back = (await db.query('sessions', where: "id = 'b94-s1'")).single;
+    final back = (await db.query('sessions', where: "id = 'test-s1'")).single;
     expect(back['private'], 1);
     expect(back['rpe'], 7);
     expect(back['end_ts'], 1790004000);
@@ -115,7 +115,7 @@ void main() {
 
   test('N02: the Lift Log CSV leaves out a private workout', () async {
     final t0 = DateTime(2026, 10, 1, 18);
-    for (final (id, private) in [('b94-open', false), ('b94-hidden', true)]) {
+    for (final (id, private) in [('test-open', false), ('test-hidden', true)]) {
       await SessionStore.put({
         'id': id,
         'start_ts': t0.millisecondsSinceEpoch ~/ 1000,
@@ -287,7 +287,7 @@ void main() {
     final state = AppState.forTesting();
     addTearDown(state.dispose);
     final e = FoodEntry(
-      id: 'b94-e1',
+      id: 'test-e1',
       date: todayLabel(),
       meal: 'lunch',
       label: 'Synthetic soup',
@@ -339,7 +339,7 @@ void main() {
       () => NutritionDb.put(
         db,
         FoodEntry(
-          id: 'b94-eaten',
+          id: 'test-eaten',
           date: todayLabel(),
           meal: 'breakfast',
           label: 'Synthetic oats',

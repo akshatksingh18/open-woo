@@ -108,6 +108,11 @@ void main() {
 
   Finder pin(String label) =>
       find.byWidgetPredicate((w) => w is Pressable && w.semanticLabel == label);
+  test('the range names the month once, or both when it crosses', () {
+    expect(trendDates(DateTime(2026, 10, 14), 7), 'Oct 8 – 14');
+    expect(trendDates(DateTime(2026, 12, 1), 7), 'Nov 25 – Dec 1');
+  });
+
   testWidgets(
     'hidden breathing pins can be freed and the remaining pins persist',
     (t) async {

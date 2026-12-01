@@ -169,6 +169,14 @@ class HealthData {
   }
 }
 
+/// "Oct 8 – 14" for the [days] ending on [today].
+String trendDates(DateTime today, int days) {
+  final from = DateTime(today.year, today.month, today.day - (days - 1));
+  return from.month == today.month
+      ? '${formatShortDate(from)} – ${today.day}'
+      : '${formatShortDate(from)} – ${formatShortDate(today)}';
+}
+
 class HealthScreen extends StatefulWidget {
   /// Injected only by goldens and tests; production always loads.
   final HealthData? data;
@@ -316,15 +324,6 @@ class _HealthScreenState extends State<HealthScreen> with RevisionReload {
     await _savePins(picked);
   }
 
-  /// "Oct 8 – 14" for the range ending today.
-  String _dates(int win) {
-    final t = DateTime.parse(todayLabel());
-    final f = DateTime(t.year, t.month, t.day - (win - 1));
-    return f.month == t.month
-        ? '${formatShortDate(f)} – ${t.day}'
-        : '${formatShortDate(f)} – ${formatShortDate(t)}';
-  }
-
   @override
   void initState() {
     super.initState();
@@ -401,7 +400,7 @@ class _HealthScreenState extends State<HealthScreen> with RevisionReload {
                   win == 1
                       ? 'Today'
                       // One line at 390 pt.
-                      : '${_dates(win)} · averages of measured days',
+                      : '${trendDates(DateTime.parse(todayLabel()), win)} · averages of measured days',
                   style: F.body.copyWith(color: p.onGround),
                 ),
                 if (bigText(c)) ...[
